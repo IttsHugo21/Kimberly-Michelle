@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimberly Michelle | Business, Marketing & Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --gold: #c5a059;
+            --dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            color: white;
+            padding: 1rem;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--gold);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Banner de Cookies -->
+    <div id="cookie-banner">
+        <p class="text-sm">Utilizamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra <button onclick="showLegal('privacidad')" class="underline">política de privacidad</button>.</p>
+        <button onclick="acceptCookies()" class="bg-gold text-white px-4 py-2 rounded ml-4 text-sm font-bold">Aceptar</button>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter serif">KIMBERLY <span class="gold-text">MICHELLE</span></div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-widest">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#experiencia" class="nav-link">Experiencia</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#wellness" class="nav-link">Wellness</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="h-screen hero-gradient flex items-center justify-center text-center text-white px-6">
+        <div class="max-w-4xl">
+            <span class="uppercase tracking-[0.3em] text-sm mb-4 block gold-text font-semibold">Mercadeo · Negocios · Bienestar</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Impulsando Marcas con Propósito y Disciplina</h1>
+            <p class="text-lg md:text-xl mb-10 text-gray-300 font-light leading-relaxed">
+                Especialista en negocios internacionales y marketing digital, fusionando la estrategia comercial con el bienestar integral.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#servicios" class="bg-gold hover:bg-yellow-600 text-white px-10 py-4 transition-all duration-300 font-bold uppercase text-sm tracking-widest">Ver Servicios</a>
+                <a href="#contacto" class="border border-white hover:bg-white hover:text-black text-white px-10 py-4 transition-all duration-300 font-bold uppercase text-sm tracking-widest">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí / Resumen -->
+    <section class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Kimberly Michelle - Perfil Profesional" class="w-full h-[500px] object-cover shadow-2xl">
+            </div>
+            <div>
+                <h2 class="text-4xl font-bold mb-8 serif italic">Estrategia, Crecimiento y Mentalidad</h2>
+                <p class="text-gray-700 leading-relaxed mb-6 text-lg">
+                    Soy especialista en mercadeo y negocios internacionales con una sólida experiencia en ventas y estrategias orientadas a resultados. Mi enfoque no se detiene en los números; creo firmemente que el éxito de una marca personal o empresarial nace de la conexión auténtica y la disciplina.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <h4 class="font-bold gold-text text-2xl mb-1">Marketing</h4>
+                        <p class="text-sm text-gray-500">Posicionamiento y Redes</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold gold-text text-2xl mb-1">Wellness</h4>
+                        <p class="text-sm text-gray-500">Coach Certificada</p>
+                    </div>
+                </div>
+                <p class="italic text-gray-600 border-l-4 border-gold pl-4 py-2">
+                    "Combino el rigor de los negocios con la energía del fitness para crear oportunidades de crecimiento exponenciales."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 serif">Mis Áreas de Expertise</h2>
+            <div class="w-20 h-1 bg-gold mx-auto"></div>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <!-- Servicio 1 -->
+            <div class="p-10 bg-gray-50 card-hover border border-gray-100">
+                <i class="fas fa-chart-line text-4xl gold-text mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Marketing Digital</h3>
+                <p class="text-gray-600 mb-6">Estrategias de contenido y gestión de redes sociales diseñadas para conectar con tu audiencia y generar ingresos reales.</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li><i class="fas fa-check gold-text mr-2"></i> Auditoría de Marca</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Plan de Contenidos</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Gestión de RRSS</li>
+                </ul>
+            </div>
+            <!-- Servicio 2 -->
+            <div class="p-10 bg-dark text-white card-hover shadow-xl">
+                <i class="fas fa-globe text-4xl gold-text mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Negocios Internacionales</h3>
+                <p class="text-gray-300 mb-6">Consultoría comercial orientada a ventas y expansión en mercados globales con enfoque estratégico.</p>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fas fa-check gold-text mr-2"></i> Estrategia Comercial</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Atención al Cliente Proactiva</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Desarrollo de Alianzas</li>
+                </ul>
+            </div>
+            <!-- Servicio 3 -->
+            <div class="p-10 bg-gray-50 card-hover border border-gray-100">
+                <i class="fas fa-dumbbell text-4xl gold-text mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Wellness Coaching</h3>
+                <p class="text-gray-600 mb-6">Entrenamiento personal y asesoría de bienestar para integrar la disciplina física en tu vida profesional.</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li><i class="fas fa-check gold-text mr-2"></i> Rutinas Personalizadas</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Mentalidad y Hábitos</li>
+                    <li><i class="fas fa-check gold-text mr-2"></i> Wellness para Ejecutivos</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Wellness -->
+    <section id="wellness" class="relative py-32 bg-fixed bg-center bg-cover" style="background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1200');">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-6 text-white">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 serif italic">Más que un negocio, es un estilo de vida.</h2>
+            <p class="text-xl mb-10 font-light">Como entrenadora certificada, te ayudo a construir la versión más fuerte de ti mismo para enfrentar cualquier reto empresarial.</p>
+            <a href="https://wa.me/#" class="bg-gold text-white px-12 py-4 font-bold rounded-full uppercase tracking-widest hover:scale-105 transition-transform inline-block">Empieza tu Cambio</a>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold mb-8 serif">Trabajemos juntos</h2>
+                <p class="text-gray-600 mb-8">¿Tienes un proyecto en mente o buscas mejorar tu marca personal? Estoy lista para ayudarte a llevar tu visión al siguiente nivel.</p>
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gold">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Email</p>
+                            <p class="font-bold">contacto@kimberlymichelle.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gold">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Social Media</p>
+                            <p class="font-bold">@kimberlymichelle_coach</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-gray-50 p-10 rounded-xl shadow-inner">
+                <form id="contactForm" onsubmit="handleForm(event)" class="space-y-4">
+                    <input type="text" placeholder="Nombre completo" class="w-full p-4 border border-gray-200 rounded focus:border-gold outline-none" required>
+                    <input type="email" placeholder="Correo electrónico" class="w-full p-4 border border-gray-200 rounded focus:border-gold outline-none" required>
+                    <select class="w-full p-4 border border-gray-200 rounded focus:border-gold outline-none">
+                        <option disabled selected>Interés: Marketing Digital</option>
+                        <option>Negocios Internacionales</option>
+                        <option>Entrenamiento Wellness</option>
+                        <option>Colaboración Estratégica</option>
+                    </select>
+                    <textarea placeholder="Cuéntame sobre tu proyecto..." rows="4" class="w-full p-4 border border-gray-200 rounded focus:border-gold outline-none" required></textarea>
+                    <button type="submit" class="w-full bg-dark text-white py-4 font-bold uppercase tracking-widest hover:bg-gold transition-colors">Enviar Mensaje</button>
+                </form>
+                <div id="successMsg" class="hidden mt-4 text-green-600 font-bold text-center">¡Mensaje enviado con éxito!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12 px-6 border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-2xl font-bold serif tracking-tighter">KIMBERLY <span class="gold-text">MICHELLE</span></div>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-gray-800 text-sm text-gray-500 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+            <p>&copy; 2024 Kimberly Michelle. Todos los derechos reservados.</p>
+            <div class="space-x-4">
+                <button onclick="showLegal('aviso')" class="hover:text-white transition-colors">Aviso Legal</button>
+                <button onclick="showLegal('privacidad')" class="hover:text-white transition-colors">Política de Privacidad</button>
+                <button onclick="showLegal('cookies')" class="hover:text-white transition-colors">Política de Cookies</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales Legales -->
+    <div id="legalModal" class="legal-modal">
+        <div class="max-w-4xl mx-auto bg-white p-10 rounded-lg relative mt-10 mb-20 text-gray-800">
+            <button onclick="hideLegal()" class="absolute top-4 right-6 text-3xl font-bold text-gray-400 hover:text-black">&times;</button>
+            <div id="legalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Funciones de UI
+        function toggleMenu() {
+            // Implementación básica para móviles si fuera necesario un overlay
+        }
+
+        function acceptCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        window.onload = () => {
+            if(localStorage.getItem('cookiesAccepted')) {
+                document.getElementById('cookie-banner').style.display = 'none';
+            }
+        }
+
+        function handleForm(e) {
+            e.preventDefault();
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+        }
+
+        // Contenido Legal Dinámico
+        const legalTexts = {
+            aviso: `
+                <h2 class="text-3xl font-bold mb-6 serif">Aviso Legal</h2>
+                <p class="mb-4">En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE) a continuación se detallan los datos identificativos del titular de este sitio web:</p>
+                <p class="mb-4"><strong>Titular:</strong> Kimberly Michelle</p>
+                <p class="mb-4"><strong>Email:</strong> contacto@kimberlymichelle.com</p>
+                <p class="mb-4"><strong>Finalidad del sitio web:</strong> Prestación de servicios de consultoría en marketing, negocios y coaching deportivo.</p>
+                <p class="mb-4">El acceso y uso de este sitio atribuye la condición de USUARIO, que acepta los términos aquí recogidos. Kimberly Michelle se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su portal.</p>
+            `,
+            privacidad: `
+                <h2 class="text-3xl font-bold mb-6 serif">Política de Privacidad</h2>
+                <p class="mb-4">Kimberly Michelle informa a los usuarios del sitio web sobre su política respecto del tratamiento y protección de los datos de carácter personal de los usuarios y clientes.</p>
+                <p class="mb-4"><strong>Responsable:</strong> Kimberly Michelle</p>
+                <p class="mb-4"><strong>Finalidad:</strong> Atender las solicitudes de información realizadas a través de los formularios de contacto y gestionar los servicios contratados.</p>
+                <p class="mb-4"><strong>Legitimación:</strong> El consentimiento del interesado.</p>
+                <p class="mb-4"><strong>Derechos:</strong> Podrá ejercer sus derechos de acceso, rectificación, limitación y suprimir los datos en contacto@kimberlymichelle.com así como el derecho a presentar una reclamación ante una autoridad de control.</p>
+                <p class="mb-4">Tus datos no serán cedidos a terceros, salvo obligación legal.</p>
+            `,
+            cookies: `
+                <h2 class="text-3xl font-bold mb-6 serif">Política de Cookies</h2>
+                <p class="mb-4">Este sitio web utiliza cookies propias y de terceros para mejorar su experiencia de navegación.</p>
+                <h4 class="font-bold mt-4">¿Qué son las cookies?</h4>
+                <p class="mb-4">Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario.</p>
+                <h4 class="font-bold mt-4">Tipos de cookies utilizadas:</h4>
+                <ul class="list-disc pl-6 mb-4">
+                    <li><strong>Cookies Técnicas:</strong> Necesarias para el funcionamiento del sitio.</li>
+                    <li><strong>Cookies de Análisis:</strong> Aquellas que nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico.</li>
+                </ul>
+                <p class="mb-4">Usted puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.</p>
+            `
+        };
+
+        function showLegal(type) {
+            document.getElementById('legalContent').innerHTML = legalTexts[type];
+            document.getElementById('legalModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideLegal() {
+            document.getElementById('legalModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        window.onclick = function(event) {
+            let modal = document.getElementById('legalModal');
+            if (event.target == modal) {
+                hideLegal();
+            }
+        }
+    </script>
+</body>
+</html>
